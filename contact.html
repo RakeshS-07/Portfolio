@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Your Name, Full Stack Developer intern."
+    />
+    <title>Contact | Rakesh Kumar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">Rakesh</a>
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        Menu
+      </button>
+      <nav id="nav" class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section">
+        <h1>Contact</h1>
+        <div class="two-col">
+          <div>
+            <p>Send me a message and I will reply by email.</p>
+            <p><strong>Email:</strong> mauryarakesh1996@gmail.com</p>
+            <p><strong>GitHub:</strong> github.com/RakeshS-07</p>
+            <p><strong>LinkedIn:</strong> linkedin.com/in/rakesh07skumar</p>
+          </div>
+          <form id="contactForm" class="card" novalidate>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" />
+            <small class="error" id="nameError"></small>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" />
+            <small class="error" id="emailError"></small>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+            <small class="error" id="messageError"></small>
+
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <p id="formStatus" class="status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        &copy; <span id="year">2026</span> Your Name. Built with HTML, CSS and
+        JavaScript.
+      </p>
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>
