@@ -1,0 +1,75 @@
+/* 1. Design tokens: colours and fonts defined once, reused everywhere */
+:root {
+  --bg: #f6f8fa;
+  --ink: #17233b;
+  --muted: #55627a;
+  --accent: #0b7a75;
+  --accent-dark: #075a56;
+  --card: #ffffff;
+  --line: #d9e1ea;
+  --error: #b3261e;
+  --font-head: "Sora", Arial, sans-serif;
+  --font-body: "Source Sans 3", Arial, sans-serif;
+}
+
+/* 2. Reset and base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 1.05rem; }
+h1, h2 { font-family: var(--font-head); line-height: 1.25; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+h2 { font-size: 1.3rem; margin-bottom: .6rem; }
+p { margin-bottom: 1rem; max-width: 65ch; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* 3. Header and navigation */
+.site-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 1rem 5%; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+.brand { font-family: var(--font-head); font-weight: 700; color: var(--ink); text-decoration: none; font-size: 1.2rem; }
+.nav { display: flex; gap: 1.5rem; }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 600; padding-bottom: 2px; }
+.nav a:hover, .nav a.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 6px; padding: .4rem .8rem; font: inherit; cursor: pointer; }
+
+/* 4. Layout helpers */
+.hero, .section { padding: 4rem 5%; max-width: 1000px; margin: 0 auto; }
+.hero-small { color: var(--accent); font-weight: 600; margin-bottom: .5rem; }
+.lead { color: var(--muted); font-size: 1.15rem; }
+.actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+
+/* 5. Components */
+.btn { display: inline-block; padding: .7rem 1.4rem; border-radius: 6px; font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer; border: 2px solid var(--accent); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-ghost { background: transparent; color: var(--accent); }
+.btn-ghost:hover { background: var(--accent); color: #fff; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; }
+.chips li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .3rem 1rem; font-weight: 600; }
+.tech { color: var(--muted); font-size: .95rem; }
+.facts dt { font-weight: 600; }
+.facts dd { color: var(--muted); margin-bottom: .6rem; }
+
+/* 6. Contact form */
+label { display: block; font-weight: 600; margin-top: 1rem; }
+input, textarea { width: 100%; padding: .6rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.error { color: var(--error); display: block; min-height: 1.2rem; }
+input.invalid, textarea.invalid { border-color: var(--error); }
+.status { margin: 1rem 0 0; color: var(--accent-dark); font-weight: 600; }
+
+/* 7. Footer */
+.site-footer { text-align: center; padding: 2rem 5%; color: var(--muted); border-top: 1px solid var(--line); }
+.site-footer p { margin: 0 auto; }
+
+/* 8. Responsive: rules that apply on screens 800px wide or smaller */
+@media (max-width: 800px) {
+  .grid { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .menu-btn { display: block; }
+  .nav { display: none; flex-direction: column; width: 100%; gap: .8rem; padding-top: 1rem; }
+  .nav.open { display: flex; }
+  .hero, .section { padding: 2.5rem 5%; }
+}
